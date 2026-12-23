@@ -320,3 +320,5 @@ again before they were committed.
 `outputs/rea-battle-14` and verified again before they were committed.
 
 `battle_high_1` and `battle_mid_6` were verified again with `scripts/gate.sh` before being committed.
+
+`battle_low_8` and `battle_core_9` were verified again with `scripts/gate.sh` before being committed.

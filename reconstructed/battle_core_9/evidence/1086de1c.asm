@@ -1,0 +1,27 @@
+1086de1c  70402de9  stmdb sp!,{r4,r5,r6,lr}
+1086de20  050050e3  cmp r0, #0x5
+1086de24  0150a0e1  cpy r5, r1
+1086de28  0240a0e1  cpy r4, r2
+1086de2c  00f19f37  ldrcc pc, [pc,r0,lsl #0x2]
+1086de30  0f0000ea  b 0x1086de74
+1086de48  000054e3  cmp r4, #0x0
+1086de4c  0c00000a  beq 0x1086de84
+1086de50  070000ea  b 0x1086de74
+1086de54  020054e3  cmp r4, #0x2
+1086de58  0900003a  bcc 0x1086de84
+1086de5c  040000ea  b 0x1086de74
+1086de60  030054e3  cmp r4, #0x3
+1086de64  0600003a  bcc 0x1086de84
+1086de68  010000ea  b 0x1086de74
+1086de6c  000054e3  cmp r4, #0x0
+1086de70  0300000a  beq 0x1086de84
+1086de74  0020a0e3  mov r2, #0x0
+1086de78  0210a0e1  cpy r1, r2
+1086de7c  0200a0e1  cpy r0, r2
+1086de80  4349feeb  bl 0x10800394
+1086de84  010015e3  tst r5, #0x1
+1086de88  0100a003  moveq r0, #0x1
+1086de8c  84008000  addeq r0, r0, r4, lsl #0x1
+1086de90  8400a011  movne r0, r4, lsl #0x1
+1086de94  ff0000e2  and r0, r0, #0xff
+1086de98  7080bde8  ldmia sp!,{r4,r5,r6,pc}

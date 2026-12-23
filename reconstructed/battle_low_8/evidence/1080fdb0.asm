@@ -1,0 +1,68 @@
+1080fdb0  f0412de9  stmdb sp!,{r4,r5,r6,r7,r8,lr}
+1080fdb4  0040a0e1  cpy r4, r0
+1080fdb8  0150a0e1  cpy r5, r1
+1080fdbc  300090e5  ldr r0, [r0,#0x30]
+1080fdc0  f8109fe5  ldr r1, [0x1080fec0]
+1080fdc4  0260a0e1  cpy r6, r2
+1080fdc8  010050e1  cmp r0, r1
+1080fdcc  34009405  ldreq r0, [r4,#0x34]
+1080fdd0  00005003  cmpeq r0, #0x0
+1080fdd4  3700000a  beq 0x1080feb8
+1080fdd8  002096e5  ldr r2, [r6,#0x0]
+1080fddc  000094e5  ldr r0, [r4,#0x0]
+1080fde0  081094e5  ldr r1, [r4,#0x8]
+1080fde4  ff2002e2  and r2, r2, #0xff
+1080fde8  dd8c01eb  bl 0x10873164
+1080fdec  0070a0e1  cpy r7, r0
+1080fdf0  000095e5  ldr r0, [r5,#0x0]
+1080fdf4  000050e3  cmp r0, #0x0
+1080fdf8  0200000a  beq 0x1080fe08
+1080fdfc  010050e3  cmp r0, #0x1
+1080fe00  2c00001a  bne 0x1080feb8
+1080fe04  210000ea  b 0x1080fe90
+1080fe08  0a0057e3  cmp r7, #0xa
+1080fe0c  2900000a  beq 0x1080feb8
+1080fe10  080094e5  ldr r0, [r4,#0x8]
+1080fe14  0710a0e1  cpy r1, r7
+1080fe18  6d8201eb  bl 0x108707d4
+1080fe1c  00f020e3  nop
+1080fe20  00f020e3  nop
+1080fe24  d88601eb  bl 0x1087198c
+1080fe28  000050e3  cmp r0, #0x0
+1080fe2c  00f020e3  nop
+1080fe30  2000000a  beq 0x1080feb8
+1080fe34  000094e5  ldr r0, [r4,#0x0]
+1080fe38  0710a0e1  cpy r1, r7
+1080fe3c  c48a01eb  bl 0x10872954
+1080fe40  0070a0e1  cpy r7, r0
+1080fe44  040096e5  ldr r0, [r6,#0x4]
+1080fe48  010050e3  cmp r0, #0x1
+1080fe4c  02005013  cmpne r0, #0x2
+1080fe50  0300001a  bne 0x1080fe64
+1080fe54  c80094e5  ldr r0, [r4,#0xc8]
+1080fe58  9e2fa0e3  mov r2, #0x278
+1080fe5c  0710a0e1  cpy r1, r7
+1080fe60  af8901eb  bl 0x10872524
+1080fe64  040096e5  ldr r0, [r6,#0x4]
+1080fe68  000050e3  cmp r0, #0x0
+1080fe6c  02005013  cmpne r0, #0x2
+1080fe70  0b00001a  bne 0x1080fea4
+1080fe74  c80094e5  ldr r0, [r4,#0xc8]
+1080fe78  44209fe5  ldr r2, [0x1080fec4]
+1080fe7c  0710a0e1  cpy r1, r7
+1080fe80  a78901eb  bl 0x10872524
+1080fe84  00f020e3  nop
+1080fe88  00f020e3  nop
+1080fe8c  040000ea  b 0x1080fea4
+1080fe90  c80094e5  ldr r0, [r4,#0xc8]
+1080fe94  878901eb  bl 0x108724b8
+1080fe98  000050e3  cmp r0, #0x0
+1080fe9c  00f020e3  nop
+1080fea0  0200000a  beq 0x1080feb0
+1080fea4  000095e5  ldr r0, [r5,#0x0]
+1080fea8  010080e2  add r0, r0, #0x1
+1080feac  000085e5  str r0, [r5,#0x0]
+1080feb0  0000a0e3  mov r0, #0x0
+1080feb4  f081bde8  ldmia sp!,{r4,r5,r6,r7,r8,pc}
+1080feb8  0100a0e3  mov r0, #0x1
+1080febc  f081bde8  ldmia sp!,{r4,r5,r6,r7,r8,pc}

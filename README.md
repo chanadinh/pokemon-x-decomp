@@ -31,7 +31,7 @@ not there yet, so this is not yet a playable port.**
 
 | Game code rebuilt in C | Battle module rebuilt | Verified milestones | Zones that load | Townspeople who speak | Wild battles |
 | :---: | :---: | :---: | :---: | :---: | :---: |
-| **2.73%** (2,415 functions) | **25.42%** | **124** | **328** of 360, every placement checked independently | **1,183** NPCs run their own script | **799** species, **618** moves, **53** encounter tables checked |
+| **2.83%** (2,461 functions) | **26.51%** | **126** | **328** of 360, every placement checked independently | **1,183** NPCs run their own script | **799** species, **618** moves, **53** encounter tables checked |
 
 ## Where the project stands
 
@@ -53,7 +53,7 @@ The project runs on two tracks that meet in the native game:
   system, the action processor and all 27 of its kind routines.
 - **Every battle handler table**: all 963 ability, item, move and field handlers, with
   their table functions.
-- About a quarter of the battle module (25.42%), now continuing through the rest of
+- About a quarter of the battle module (26.51%), now continuing through the rest of
   it by address range.
 
 **In progress**
@@ -283,11 +283,11 @@ bytes of reconstructed functions that are checked against the original:
 | Code | Reconstructed | Total | Share |
 | --- | --- | --- | --- |
 | Main executable (`code.bin` text) | 219 functions, 26,024 bytes | 4,439,772 bytes | 0.59% |
-| Battle module (`DllBattle.cro` text) | 2,196 functions, 213,560 bytes | 840,188 bytes | 25.42% |
-| **All game code** (main + 133 CRO modules) | **2,415 functions, 239,584 bytes** | **8,782,284 bytes** | **2.73%** |
+| Battle module (`DllBattle.cro` text) | 2,242 functions, 222,696 bytes | 840,188 bytes | 26.51% |
+| **All game code** (main + 133 CRO modules) | **2,461 functions, 248,720 bytes** | **8,782,284 bytes** | **2.83%** |
 
-So roughly **2.73%** of the original program has been reconstructed so far
-(124 milestones).
+So roughly **2.83%** of the original program has been reconstructed so far
+(126 milestones).
 
 - `python3 scripts/progress.py` recomputes these figures from the evidence files.
 - Each implemented function counts once, by its body size; helpers that were only
@@ -306,7 +306,7 @@ So roughly **2.73%** of the original program has been reconstructed so far
 
 ## Reconstructed code
 
-The visual tools sit alongside 124 connected C reconstruction milestones, grouped here
+The visual tools sit alongside 126 connected C reconstruction milestones, grouped here
 by area. Each links to its own README with the functions, evidence and tests.
 
 | Area | Milestones | What is rebuilt |
@@ -314,10 +314,10 @@ by area. Each links to its own README with the functions, evidence and tests.
 | Wild battles and Pokémon data | 19 | Wild-battle setup, Pokémon construction, data, state, stats, moves, learnsets, names, personal and growth data, archives, resource boot and text loading ([wild-battle setup](reconstructed/wild_battle_setup/README.md), [Pokémon data](reconstructed/pokemon_data/README.md), [archive I/O](reconstructed/archive_io/README.md), [message resources](reconstructed/message_resources/README.md)) |
 | Battle engine core | 18 | Damage, attack/defense, type effectiveness, the event system, handler registration, the action processor and all 27 kind routines, command and message writers, battler services ([damage](reconstructed/battle_damage/README.md), [event system](reconstructed/battle_event/README.md), [action processor](reconstructed/battle_process/README.md)) |
 | Battle handler tables | 65 | **Complete:** all 288 ability, 247 item, 386 move, 20 side-effect, 17 position and 5 field handlers, plus every table function ([handler registration](reconstructed/battle_handler/README.md), [table functions](reconstructed/battle_tables_1/README.md)) |
-| Rest of the battle module, by address | 22 | In progress: `battle_low_N` (`10802000`-`10840000`), `battle_mid_N` (`10880000`-`108a6000`) `battle_core_N` (`10840000`-`10880000`) and `battle_high_N` (`108a6000` and up), each working out from functions that rebuilt code already calls |
+| Rest of the battle module, by address | 24 | In progress: `battle_low_N` (`10802000`-`10840000`), `battle_mid_N` (`10880000`-`108a6000`) `battle_core_N` (`10840000`-`10880000`) and `battle_high_N` (`108a6000` and up), each working out from functions that rebuilt code already calls |
 
 <details>
-<summary><strong>Full milestone list (124)</strong></summary>
+<summary><strong>Full milestone list (126)</strong></summary>
 
 | Subsystem | Reconstructed behavior |
 | --- | --- |
@@ -445,6 +445,8 @@ by area. Each links to its own README with the functions, evidence and tests.
 | [Battle frontier helpers 8](reconstructed/battle_core_8/README.md) | 18 more helpers that earlier milestones call |
 | [Battle high-address functions, batch 1 (108a6000 and up)](reconstructed/battle_high_1/README.md) | 35 object methods above `108a6000`: set-up and tear-down, virtual queries, forwarders, a ring-buffer search and a slot-table update |
 | [Battle mid-band script-command handlers, batch 6](reconstructed/battle_mid_6/README.md) | 21 more script-command handlers of the family battle_mid_5 started |
+| [Battle low-address command handlers, batch 8 (10802000-10840000)](reconstructed/battle_low_8/README.md) | 26 more command-table handlers: battler, context and stepped message commands |
+| [Battle frontier helpers, batch 9](reconstructed/battle_core_9/README.md) | 20 jump-table dispatchers and record helpers that earlier milestones call |
 
 </details>
 

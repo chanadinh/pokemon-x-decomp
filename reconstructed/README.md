@@ -1,6 +1,6 @@
 # Pokémon X host reconstruction milestones
 
-This source bundle contains one hundred and twenty-four connected, independently reviewed pieces:
+This source bundle contains one hundred and twenty-six connected, independently reviewed pieces:
 
 - `call_wild_battle/`: script argument handling and helper call sequence.
 - `wild_battle_setup/`: temporary-buffer initialization, 12-byte record
@@ -147,6 +147,8 @@ This source bundle contains one hundred and twenty-four connected, independently
 - `battle_core_8/`: more frontier helpers.
 - `battle_high_1/`: 35 object methods above `108a6000`: set-up and tear-down, virtual queries, forwarders, a ring-buffer search and a slot-table update
 - `battle_mid_6/`: 21 more script-command handlers of the family battle_mid_5 started
+- `battle_low_8/`: 26 more command-table handlers: battler, context and stepped message commands
+- `battle_core_9/`: 20 jump-table dispatchers and record helpers that earlier milestones call
 
 Run all host tests with a C11 compiler and Make:
 
@@ -174,7 +176,9 @@ not recovered original source or builds that match the original machine code.
 
 The next targets are the archive object constructors and the configuration
 table. Details, assembly evidence, and limitations
-are in [Battle mid-band script-command handlers, batch 6](battle_mid_6/README.md),
+are in [Battle frontier helpers, batch 9](battle_core_9/README.md),
+[Battle low-address command handlers, batch 8 (10802000-10840000)](battle_low_8/README.md),
+[Battle mid-band script-command handlers, batch 6](battle_mid_6/README.md),
 [Battle high-address functions, batch 1 (108a6000 and up)](battle_high_1/README.md),
 [the eighth core milestone](battle_core_8/README.md),
 [the fifth mid-band milestone](battle_mid_5/README.md),

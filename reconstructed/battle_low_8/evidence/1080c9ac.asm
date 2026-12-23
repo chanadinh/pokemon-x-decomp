@@ -1,0 +1,59 @@
+1080c9ac  f0412de9  stmdb sp!,{r4,r5,r6,r7,r8,lr}
+1080c9b0  0040a0e1  cpy r4, r0
+1080c9b4  0150a0e1  cpy r5, r1
+1080c9b8  000091e5  ldr r0, [r1,#0x0]
+1080c9bc  000050e3  cmp r0, #0x0
+1080c9c0  0b00000a  beq 0x1080c9f4
+1080c9c4  010050e3  cmp r0, #0x1
+1080c9c8  0100a013  movne r0, #0x1
+1080c9cc  0700001a  bne 0x1080c9f0
+1080c9d0  c80094e5  ldr r0, [r4,#0xc8]
+1080c9d4  13c700eb  bl 0x1083e628
+1080c9d8  000050e3  cmp r0, #0x0
+1080c9dc  0200000a  beq 0x1080c9ec
+1080c9e0  000095e5  ldr r0, [r5,#0x0]
+1080c9e4  010080e2  add r0, r0, #0x1
+1080c9e8  000085e5  str r0, [r5,#0x0]
+1080c9ec  0000a0e3  mov r0, #0x0
+1080c9f0  f081bde8  ldmia sp!,{r4,r5,r6,r7,r8,pc}
+1080c9f4  000092e5  ldr r0, [r2,#0x0]
+1080c9f8  081094e5  ldr r1, [r4,#0x8]
+1080c9fc  ff6000e2  and r6, r0, #0xff
+1080ca00  000094e5  ldr r0, [r4,#0x0]
+1080ca04  0620a0e1  cpy r2, r6
+1080ca08  d59901eb  bl 0x10873164
+1080ca0c  087094e5  ldr r7, [r4,#0x8]
+1080ca10  180056e3  cmp r6, #0x18
+1080ca14  0080a0e1  cpy r8, r0
+1080ca18  0300003a  bcc 0x1080ca2c
+1080ca1c  0020a0e3  mov r2, #0x0
+1080ca20  0210a0e1  cpy r1, r2
+1080ca24  0200a0e1  cpy r0, r2
+1080ca28  59ceffeb  bl 0x10800394
+1080ca2c  066187e0  add r6, r7, r6, lsl #0x2
+1080ca30  840096e5  ldr r0, [r6,#0x84]
+1080ca34  000050e3  cmp r0, #0x0
+1080ca38  0300001a  bne 0x1080ca4c
+1080ca3c  0020a0e3  mov r2, #0x0
+1080ca40  0210a0e1  cpy r1, r2
+1080ca44  0200a0e1  cpy r0, r2
+1080ca48  51ceffeb  bl 0x10800394
+1080ca4c  44209fe5  ldr r2, [0x1080ca98]
+1080ca50  301094e5  ldr r1, [r4,#0x30]
+1080ca54  840096e5  ldr r0, [r6,#0x84]
+1080ca58  020051e1  cmp r1, r2
+1080ca5c  34109405  ldreq r1, [r4,#0x34]
+1080ca60  00005103  cmpeq r1, #0x0
+1080ca64  1b10d0e5  ldrb r1, [r0,#0x1b]
+1080ca68  0020a013  movne r2, #0x0
+1080ca6c  0120a003  moveq r2, #0x1
+1080ca70  4030c1e3  bic r3, r1, #0x40
+1080ca74  0010a0e3  mov r1, #0x0
+1080ca78  1b30c0e5  strb r3, [r0,#0x1b]
+1080ca7c  041080e5  str r1, [r0,#0x4]
+1080ca80  c80094e5  ldr r0, [r4,#0xc8]
+1080ca84  0810a0e1  cpy r1, r8
+1080ca88  7ac900eb  bl 0x1083f078
+1080ca8c  00f020e3  nop
+1080ca90  00f020e3  nop
+1080ca94  d1ffffea  b 0x1080c9e0

@@ -1,0 +1,34 @@
+1084b82c  70402de9  stmdb sp!,{r4,r5,r6,lr}
+1084b830  080051e3  cmp r1, #0x8
+1084b834  0050a0e3  mov r5, #0x0
+1084b838  0c40a0e3  mov r4, #0xc
+1084b83c  01f19f37  ldrcc pc, [pc,r1,lsl #0x2]
+1084b840  1c0000ea  b 0x1084b8b8
+1084b864  410f80e2  add r0, r0, #0x104
+1084b868  0f0000ea  b 0x1084b8ac
+1084b86c  010c80e2  add r0, r0, #0x100
+1084b870  050080e2  add r0, r0, #0x5
+1084b874  0c0000ea  b 0x1084b8ac
+1084b878  010c80e2  add r0, r0, #0x100
+1084b87c  060080e2  add r0, r0, #0x6
+1084b880  090000ea  b 0x1084b8ac
+1084b884  010c80e2  add r0, r0, #0x100
+1084b888  070080e2  add r0, r0, #0x7
+1084b88c  060000ea  b 0x1084b8ac
+1084b890  420f80e2  add r0, r0, #0x108
+1084b894  040000ea  b 0x1084b8ac
+1084b898  010c80e2  add r0, r0, #0x100
+1084b89c  090080e2  add r0, r0, #0x9
+1084b8a0  010000ea  b 0x1084b8ac
+1084b8a4  010c80e2  add r0, r0, #0x100
+1084b8a8  0a0080e2  add r0, r0, #0xa
+1084b8ac  d050d0e1  ldrsb r5, [r0,#0x0]
+1084b8b0  050044e0  sub r0, r4, r5
+1084b8b4  7080bde8  ldmia sp!,{r4,r5,r6,pc}
+1084b8b8  0020a0e3  mov r2, #0x0
+1084b8bc  0210a0e1  cpy r1, r2
+1084b8c0  0200a0e1  cpy r0, r2
+1084b8c4  b2d2feeb  bl 0x10800394
+1084b8c8  00f020e3  nop
+1084b8cc  00f020e3  nop
+1084b8d0  f6ffffea  b 0x1084b8b0

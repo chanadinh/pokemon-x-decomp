@@ -1,0 +1,10 @@
+Battle frontier helpers (battle_core_9), 2026-12-23
+
+Live REA over session outputs/rea-battle-14. Implemented: 20 small DllBattle functions
+(analyst names), all called by earlier milestones, eight of them through jump tables. All 3220 instruction
+bytes and 300 literal bytes match live REA and the original DllBattle.cro; 65 relocations are checked.
+Tests: 8230 cases; 739 of 739 mutations detected; ASan/UBSan pass. No overlap with any other
+milestone; every function is a recorded callee of another milestone. LF in every file.
+
+Not covered: the other functions of the ranges; no running-game comparison; no matching original
+build is claimed.

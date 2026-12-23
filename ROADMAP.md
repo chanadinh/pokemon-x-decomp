@@ -13,7 +13,7 @@ mapped and linked for static analysis. There are 44,279 candidate functions
 and 230 previously exported pseudocode functions. Those counts describe
 analysis output, not reconstructed-source completion.
 
-One hundred and twenty-four connected host-source milestones now exist: the `CallWildBattle`
+One hundred and twenty-six connected host-source milestones now exist: the `CallWildBattle`
 wrapper, its record-preparation path, task creation/request consumption,
 the per-record encounter builder/population/configuration helpers, the
 Pokémon constructor/parameter-normalization path, data population/storage,
@@ -177,7 +177,8 @@ the architecture, asset pipeline, and behavior-preservation strategy work.
    [battle_mid_4](reconstructed/battle_mid_4/README.md), then [battle_low_6](reconstructed/battle_low_6/README.md) and
    [battle_core_7](reconstructed/battle_core_7/README.md), then [battle_low_7](reconstructed/battle_low_7/README.md),
    [battle_mid_5](reconstructed/battle_mid_5/README.md) and [battle_core_8](reconstructed/battle_core_8/README.md), then
-   [battle_high_1](reconstructed/battle_high_1/README.md) and [battle_mid_6](reconstructed/battle_mid_6/README.md).
+   [battle_high_1](reconstructed/battle_high_1/README.md) and [battle_mid_6](reconstructed/battle_mid_6/README.md), then
+   [battle_low_8](reconstructed/battle_low_8/README.md) and [battle_core_9](reconstructed/battle_core_9/README.md).
    A band milestone's binding record holds only facts later milestones cannot change; band progress
    figures are in its README as of the time of the batch. Reconstruct the archive object
    constructors and the boot code that fills the resource configuration table. Message construction `0x0011e264`, member opening

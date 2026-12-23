@@ -1,0 +1,303 @@
+{
+  "module": {
+    "file": "DllBattle.cro",
+    "size": 1040384,
+    "sha256": "9c07a3342dfba4adfc3569271d65fe9fad88f1e271d5ba650179377e60d0a5a1",
+    "text_file_offset": 384,
+    "text_analysis_address": "0x10800180",
+    "rodata_file_offset": 843776,
+    "rodata_analysis_address": "0x108ce000"
+  },
+  "carrier": {
+    "path": "/mnt/d/projects/pokemon-x-decomp-local/outputs/rea-battle-target/pokemon-x-dllbattle-dllbackground.elf",
+    "sha256": "0570444f9d872b6d876428f1312a411fed43100c28c0506bd99fbb0f8cf0b8e1",
+    "size": 6116100
+  },
+  "rea_server": {
+    "name": "rea",
+    "version": "6.8.0"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "analysis_profile": {
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "parameters": {
+      "target_kind": "executable",
+      "target_format": "elf",
+      "architecture": "arm",
+      "available_architectures": [
+        "arm"
+      ],
+      "import_mode": "ephemeral-source-immutable",
+      "annotation_policy": "atomic-function-entry-metadata-v1",
+      "load_image_observations": "source-mappings-entry-context-v2",
+      "function_body_evidence": "complete-inclusive-ranges-v1",
+      "function_references": "complete-body-and-entry-reference-manager-v2",
+      "call_relationship_coverage": "function-body-call-coverage-v5",
+      "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+      "string_inventory_evidence": "defined-data-coverage-v1",
+      "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+      "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+      "instruction_flow_evidence": "decoded-return-pcode-v1",
+      "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+      "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+      "no_return_repair": "returning-imports-decoded-return-v2",
+      "process_launch": "inspected-jvm-launch-support-v1",
+      "jump_table_evidence": "typed-case-default-blocks-v1",
+      "decompiler_jump_loads": true,
+      "loader": "auto-from-header",
+      "language_id": "ARM:LE:32:v6",
+      "compiler_spec_id": "default",
+      "language_selection": "configured-v1",
+      "analyzer_preset": "ghidra-default",
+      "function_coordinate_context": {
+        "kind": "native-function-coordinate-context-v1",
+        "selected_image": null,
+        "mapping_sha256": "81a255ca3529ee53c8937c75ba7bda3ab33e4169af49b0e1c80be213e7bfe677"
+      },
+      "analysis_seeds": {
+        "format": "rea-ghidra-seeds-v1",
+        "path": "/mnt/d/projects/pokemon-x-decomp-local/outputs/rea-battle-target/seeds.tsv",
+        "configured_path": "/mnt/d/projects/pokemon-x-decomp-local/outputs/rea-battle-target/seeds.tsv",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "entries": {
+          "function": 0,
+          "code": 0,
+          "label": 0
+        }
+      }
+    },
+    "digest": "428871330358cf59933b4509c36a98eca911ef9d30b35b23828da91cf8034770"
+  },
+  "verified_functions": [
+    {
+      "address": "108743a8",
+      "instruction_bytes": 92,
+      "instruction_bytes_sha256": "3bdbf6ce634beed09e1859085af4b376f34c582a4837436497e2ff6373fc8dbe"
+    },
+    {
+      "address": "10860e00",
+      "instruction_bytes": 88,
+      "instruction_bytes_sha256": "c3c747e1aa09424d0d8b9dc710aefe390fe9121b9a83ce67260cec9f744e758b"
+    },
+    {
+      "address": "10872954",
+      "instruction_bytes": 140,
+      "instruction_bytes_sha256": "d94804c35b8d4f303ba367731522d85994c64b4a5fa9f432c1fe8746afc19dde"
+    },
+    {
+      "address": "1086de1c",
+      "instruction_bytes": 108,
+      "instruction_bytes_sha256": "6e5d5ecf49dfc0927a7b96c60d9c24d4e663edf04b85e5376b659e941a5b5a5a"
+    },
+    {
+      "address": "1084b82c",
+      "instruction_bytes": 136,
+      "instruction_bytes_sha256": "42be7bac3a1fad3c9ffbf5617adaec33baab17ce11dfc048dfbae91ff3d64115"
+    },
+    {
+      "address": "10874810",
+      "instruction_bytes": 96,
+      "instruction_bytes_sha256": "7cce0a390738517f6ab83f56020b4a0836bf37cc1e59bc0558c4196c4de6bee2"
+    },
+    {
+      "address": "1086ed04",
+      "instruction_bytes": 120,
+      "instruction_bytes_sha256": "b93094d33d926277b0ad176de36c6ad802fbf72f26e9c43affe7a5cfe7667628"
+    },
+    {
+      "address": "1086fde0",
+      "instruction_bytes": 140,
+      "instruction_bytes_sha256": "3f2d4f8f20bd0507f1f40cb5bab999b7fb118a6531921b6f506abe176c3ce489"
+    },
+    {
+      "address": "1087168c",
+      "instruction_bytes": 140,
+      "instruction_bytes_sha256": "3e7e76961d3769485b3e189bfbe16863f5aff683cc0187cebe74d3657bf22325"
+    },
+    {
+      "address": "10871e3c",
+      "instruction_bytes": 144,
+      "instruction_bytes_sha256": "ae51b6ea69e836dfc50b44c4ec0f6419eb159f9fe18736efc9d978f42a43d823"
+    },
+    {
+      "address": "10850998",
+      "instruction_bytes": 144,
+      "instruction_bytes_sha256": "d51e81db959e66e41e78f64bd06b35761b7a062d2980d1b9280531ab8c24618d"
+    },
+    {
+      "address": "10871a58",
+      "instruction_bytes": 172,
+      "instruction_bytes_sha256": "c9512105c840945081dfc44a217ae6986e29dd3f259b0ed28926be4f535b271a"
+    },
+    {
+      "address": "1086fbcc",
+      "instruction_bytes": 192,
+      "instruction_bytes_sha256": "39f91e55bc982f2dcfdb0b7fc4b1d8d77b2b5940dd47a0ecb5828e3c8418a5cb"
+    },
+    {
+      "address": "1084fe30",
+      "instruction_bytes": 152,
+      "instruction_bytes_sha256": "9c98e9968c1d59bb8af06826e45d7665f9b81649acd963be8d15f7b4091c58aa"
+    },
+    {
+      "address": "10871718",
+      "instruction_bytes": 192,
+      "instruction_bytes_sha256": "c7d43dbf2511edc9687aba39029f1b47375a92ccd17403648df63e535db346ff"
+    },
+    {
+      "address": "1084b67c",
+      "instruction_bytes": 264,
+      "instruction_bytes_sha256": "8905e13f0a04b58dbfc25b61ccac65e9768119ffb49fd6b87fe4b872be1213d6"
+    },
+    {
+      "address": "10874a94",
+      "instruction_bytes": 204,
+      "instruction_bytes_sha256": "88022efe6049daddd1a331df1c09b65d2808170e9569400b14d71ee3b66b7582"
+    },
+    {
+      "address": "1086fff0",
+      "instruction_bytes": 232,
+      "instruction_bytes_sha256": "d02af128e7e1d9f87afa19d4a1f65b326285b75c5e9cc8757135db197f5c34ca"
+    },
+    {
+      "address": "108706e4",
+      "instruction_bytes": 208,
+      "instruction_bytes_sha256": "d0c6e8d35fa6e967721899765bed94f1b6769f93319c67f94f63906bca7058f9"
+    },
+    {
+      "address": "1086eef4",
+      "instruction_bytes": 256,
+      "instruction_bytes_sha256": "66d43ea55505e90526f26054eb58509458ce270a609290f5f5d18e8194ea05ed"
+    }
+  ],
+  "instruction_bytes": 3220,
+  "literal_bytes": 300,
+  "runtime_delta": "-0x1015b000",
+  "spelling_references": [],
+  "jump_tables": [
+    {
+      "address": "108743c8",
+      "count": 7,
+      "targets": [
+        "1087440c",
+        "1087440c",
+        "108743e4",
+        "108743ec",
+        "108743f4",
+        "108743fc",
+        "10874404"
+      ],
+      "function": "108743a8"
+    },
+    {
+      "address": "10860e14",
+      "count": 6,
+      "targets": [
+        "10860e58",
+        "10860e2c",
+        "10860e34",
+        "10860e2c",
+        "10860e2c",
+        "10860e2c"
+      ],
+      "function": "10860e00"
+    },
+    {
+      "address": "10872980",
+      "count": 5,
+      "targets": [
+        "108729a4",
+        "108729b8",
+        "108729cc",
+        "108729cc",
+        "108729e0"
+      ],
+      "function": "10872954"
+    },
+    {
+      "address": "1086de34",
+      "count": 5,
+      "targets": [
+        "1086de48",
+        "1086de54",
+        "1086de60",
+        "1086de6c",
+        "1086de84"
+      ],
+      "function": "1086de1c"
+    },
+    {
+      "address": "1084b844",
+      "count": 8,
+      "targets": [
+        "1084b8b8",
+        "1084b864",
+        "1084b86c",
+        "1084b878",
+        "1084b884",
+        "1084b890",
+        "1084b898",
+        "1084b8a4"
+      ],
+      "function": "1084b82c"
+    },
+    {
+      "address": "108509b4",
+      "count": 8,
+      "targets": [
+        "10850a08",
+        "108509d4",
+        "108509dc",
+        "108509e4",
+        "108509ec",
+        "108509f4",
+        "108509fc",
+        "10850a04"
+      ],
+      "function": "10850998"
+    },
+    {
+      "address": "1084fe4c",
+      "count": 10,
+      "targets": [
+        "1084feb0",
+        "1084fe74",
+        "1084fe7c",
+        "1084fe84",
+        "1084fe8c",
+        "1084fe94",
+        "1084fe9c",
+        "1084feb0",
+        "1084fea4",
+        "1084feac"
+      ],
+      "function": "1084fe30"
+    },
+    {
+      "address": "1087072c",
+      "count": 6,
+      "targets": [
+        "10870744",
+        "1087074c",
+        "10870754",
+        "10870764",
+        "1087076c",
+        "1087075c"
+      ],
+      "function": "108706e4"
+    }
+  ],
+  "notes": [
+    "Live REA stdio MCP over the main+DllBattle carrier (session outputs/rea-battle-14, analyses and byte reads); every instruction and literal word equals the original DllBattle.cro bytes. Literal words that are ABS32 relocations are checked against their original word and symbol plus addend.",
+    "All 20 functions are REA-listed with Ghidra pseudocode. The decoder of ../battle_power/reproduction/decode_arm.py reproduces every listing it supports; its refusals (blx, ldrd and the like) keep REA text. The jump tables (ldrcc pc, [pc, rN, lsl #2] over a bounded index, eight functions) lie between the two body ranges of their function; their words are literals checked as ABS32 relocations, and each points at an instruction of its own function.",
+    "Static analysis plus host comparison; not a matching original build."
+  ]
+}
