@@ -8,7 +8,7 @@
 [![Language: C11](https://img.shields.io/badge/language-C11-60a5fa)](reconstructed/README.md)
 [![Stage: walkable field slice](https://img.shields.io/badge/stage-walkable_field_slice-38bdf8)](ROADMAP.md)
 
-[Play the slice](#play-the-field-slice) · [Watch the showcase](#watch-the-showcase) · [Get started](#get-started) · [See it running](#see-it-running) · [Explore the source](#rebuilding-the-rules) · [Next milestone](#the-road-to-a-playable-slice)
+[Where it stands](#where-the-project-stands) · [Play the slice](#play-the-field-slice) · [Get started](#get-started) · [Progress](#progress-toward-the-full-game) · [Reconstructed code](#reconstructed-code) · [What's next](#the-road-to-a-playable-slice)
 
 <a href="docs/native-bch.md#vaniville-town"><img src="docs/images/native-bch-town.png" alt="The player standing on the cobbled square of Vaniville Town, between two street lamps" width="960"></a>
 
@@ -29,9 +29,42 @@ platform layer that stands in for the 3DS (memory, files, buttons and touch
 screen, clock, threads, audio), not on an emulator. Menus and story events are
 not there yet, so this is not yet a playable port.**
 
-| Zones that load | Townspeople who speak | Wild battles | Preserved checkpoints |
-| :---: | :---: | :---: | :---: |
-| **328** of 360, every placement checked independently | **1,183** NPCs run their own script | **799** species, **618** moves, **53** encounter tables checked | **901** earlier reconstruction file hashes |
+| Game code rebuilt in C | Battle module rebuilt | Verified milestones | Zones that load | Townspeople who speak | Wild battles |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **2.65%** (2,359 functions) | **24.64%** | **122** | **328** of 360, every placement checked independently | **1,183** NPCs run their own script | **799** species, **618** moves, **53** encounter tables checked |
+
+## Where the project stands
+
+The project runs on two tracks that meet in the native game:
+
+1. **A playable native slice.** A PC application that loads the game's own maps,
+   models, scripts and battle data and lets you walk, talk and battle
+   ([play it below](#play-the-field-slice)). It reuses original *data*; its
+   engine is new host code.
+2. **The game's own code, rebuilt in C.** Function by function, from the original
+   machine code, each checked byte for byte against the game and covered by
+   tests ([progress](#progress-toward-the-full-game) ·
+   [what is done](#reconstructed-code)).
+
+**Done so far**
+
+- Pokémon construction, stats, moves, learnsets, names, resources and text loading.
+- The battle engine's core: damage, attack and defense, type effectiveness, the event
+  system, the action processor and all 27 of its kind routines.
+- **Every battle handler table**: all 963 ability, item, move and field handlers, with
+  their table functions.
+- About a quarter of the battle module (24.64%), now continuing through the rest of
+  it by address range.
+
+**In progress**
+
+- The rest of `DllBattle.cro`, split into three address ranges worked in parallel.
+- The native slice: menus, items, story events, sound and the field's shaders.
+
+**How work is checked.** Each milestone in [`reconstructed/`](reconstructed/README.md)
+carries host tests, AddressSanitizer/UBSan runs, mutation testing, the original bytes
+it was rebuilt from (checked against both a live REA/Ghidra session and the game file),
+and a `SHA256SUMS` file. `scripts/sweep.sh` re-runs all of it.
 
 ## Play the field slice
 
@@ -254,24 +287,37 @@ bytes of reconstructed functions that are checked against the original:
 | **All game code** (main + 133 CRO modules) | **2,359 functions, 233,040 bytes** | **8,782,284 bytes** | **2.65%** |
 
 So roughly **2.65%** of the original program has been reconstructed so far
-(122 milestones). `python3 scripts/progress.py` recomputes these figures. Every handler of the six battle handler tables is now
-reconstructed: 963 handlers (288 ability, 247 item, 386 move, 20 side-effect, 17 position and 5 field),
-with the tables' functions and registrars. The function count jumped with
-[battle_tables_1](reconstructed/battle_tables_1/README.md) and [battle_tables_2](reconstructed/battle_tables_2/README.md):
-630 of their functions are identical four-instruction table stubs that differ only in their constants,
-modelled by one shared routine, with every stub's bytes checked. The figure counts each implemented function once, by its
-body size in the evidence files; reviewed helpers that were only compared are
-not counted. It measures code, not effort or playability: the native field
-viewer, asset decoders and renderer (see [Play the field slice](#play-the-field-slice))
-are a separate host track that reuses original data rather than original code,
-and are not part of the percentage. Code size is also uneven in difficulty;
-the battle and Pokémon systems done so far are among the denser parts.
+(122 milestones).
 
-## Rebuilding the rules
+- `python3 scripts/progress.py` recomputes these figures from the evidence files.
+- Each implemented function counts once, by its body size; helpers that were only
+  compared, not rebuilt, do not count.
+- All 963 handlers of the six battle handler tables are rebuilt, with the tables'
+  functions and registrars. 630 of those table functions are identical
+  four-instruction stubs that differ only in their constants
+  ([battle_tables_1](reconstructed/battle_tables_1/README.md),
+  [battle_tables_2](reconstructed/battle_tables_2/README.md)); one shared routine
+  models them, and every stub's bytes are checked. This is why the function count
+  jumped around milestone 95.
+- The figure measures code, not effort or playability. The native viewer, decoders
+  and renderer ([Play the field slice](#play-the-field-slice)) reuse original data,
+  not original code, and are not counted. Code size is also uneven in difficulty;
+  the battle and Pokémon systems done so far are among the denser parts.
 
-The visual tools sit alongside one hundred and twenty-two connected C reconstruction milestones.
-An integration fixture connects wild-battle request preparation to Pokémon
-construction, payload storage, state refresh and stat calculations.
+## Reconstructed code
+
+The visual tools sit alongside 122 connected C reconstruction milestones, grouped here
+by area. Each links to its own README with the functions, evidence and tests.
+
+| Area | Milestones | What is rebuilt |
+| --- | :---: | --- |
+| Wild battles and Pokémon data | 19 | Wild-battle setup, Pokémon construction, data, state, stats, moves, learnsets, names, personal and growth data, archives, resource boot and text loading ([wild-battle setup](reconstructed/wild_battle_setup/README.md), [Pokémon data](reconstructed/pokemon_data/README.md), [archive I/O](reconstructed/archive_io/README.md), [message resources](reconstructed/message_resources/README.md)) |
+| Battle engine core | 18 | Damage, attack/defense, type effectiveness, the event system, handler registration, the action processor and all 27 kind routines, command and message writers, battler services ([damage](reconstructed/battle_damage/README.md), [event system](reconstructed/battle_event/README.md), [action processor](reconstructed/battle_process/README.md)) |
+| Battle handler tables | 65 | **Complete:** all 288 ability, 247 item, 386 move, 20 side-effect, 17 position and 5 field handlers, plus every table function ([handler registration](reconstructed/battle_handler/README.md), [table functions](reconstructed/battle_tables_1/README.md)) |
+| Rest of the battle module, by address | 20 | In progress: `battle_low_N` (`10802000`-`10840000`), `battle_mid_N` (`10880000`-`108a6000`) and `battle_core_N` (the rest), each working out from functions that rebuilt code already calls |
+
+<details>
+<summary><strong>Full milestone list (122)</strong></summary>
 
 | Subsystem | Reconstructed behavior |
 | --- | --- |
@@ -397,6 +443,8 @@ construction, payload storage, state refresh and stat calculations.
 | [Battle low-address command handlers 7](reconstructed/battle_low_7/README.md) | 24 more command-table handlers and a frontier helper |
 | [Battle mid-band script-command handlers 5](reconstructed/battle_mid_5/README.md) | 16 script-command handlers, two callees and a sibling case of battle_mid_4's switch, and a list walk |
 | [Battle frontier helpers 8](reconstructed/battle_core_8/README.md) | 18 more helpers that earlier milestones call |
+
+</details>
 
 The archive object constructors, platform file calls and OS services
 still use synthetic resources or callbacks where their
