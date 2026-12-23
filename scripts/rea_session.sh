@@ -13,7 +13,9 @@ n=${1:?session number}
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 session="$root/outputs/rea-battle-$n"
 queue="$root/outputs/rea-queue-$n"
-[[ -e "$session" ]] && { echo "$session already exists; pick a new N" >&2; exit 2; }
+# RESUME=1 restarts a daemon into an existing session (after a crash), continuing its
+# numbering so workers already pointed at it keep working; otherwise N must be new.
+if [[ -e "$session" && "${RESUME:-0}" != 1 ]]; then echo "$session already exists; pick a new N or set RESUME=1" >&2; exit 2; fi
 mkdir -p "$queue"
 if [[ -z "${REA_NODE:-}" ]]; then
     for candidate in "$HOME"/.vscode-server/bin/*/node; do

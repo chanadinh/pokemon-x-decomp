@@ -27,9 +27,15 @@ PROTOCOL = '2025-06-18'
 
 class Session:
     def __init__(self, directory, queue):
-        self.dir, self.queue, self.seq = directory, queue, 0
+        self.dir, self.queue = directory, queue
         directory.mkdir(parents=True, exist_ok=True)
         queue.mkdir(parents=True, exist_ok=True)
+        # Resuming into an existing session continues its numbering, so workers waiting on
+        # this directory (scripts/rea_query.py) keep matching their answers.
+        numbers = [int(p.name.split('-', 1)[0]) for p in directory.glob('*-request.json') if p.name[:3].isdigit()]
+        self.seq = max(numbers, default=0)
+        for stale in ('stopped', 'ready'):
+            (directory / stale).unlink(missing_ok=True)
         self.stderr = open(directory / 'mcp-stderr.log', 'ab')
         self.proc = subprocess.Popen(['bash', str(ROOT / 'scripts/run_rea_mcp.sh')], stdin=subprocess.PIPE,
                                      stdout=subprocess.PIPE, stderr=self.stderr, cwd=ROOT)
@@ -92,8 +98,11 @@ class Session:
                 time.sleep(0.2)
                 continue
             for path in pending:
-                text = path.read_text(encoding='utf-8', errors='replace').replace('\r', '')
-                path.unlink()
+                try:
+                    text = path.read_text(encoding='utf-8', errors='replace').replace('\r', '')
+                    path.unlink()
+                except FileNotFoundError:  # withdrawn by its writer between listing and reading
+                    continue
                 try:
                     job = json.loads(text)
                 except json.JSONDecodeError as error:
