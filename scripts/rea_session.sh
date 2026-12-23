@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Start a warm REA daemon session for the DllBattle carrier (run inside WSL).
+#
+#   bash scripts/rea_session.sh N        # session outputs/rea-battle-N, queue outputs/rea-queue-N
+#
+# Restart into a new N each time: the daemon numbers its calls from 001.
+# The JDK sits on the Windows mount, so a cold `java -version` can exceed the
+# provider's start-up probe deadline; it is warmed first. The open_binary job
+# is queued before the daemon starts; the first query of a session waits for
+# whole-image analysis (about ten minutes).
+set -euo pipefail
+n=${1:?session number}
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+session="$root/outputs/rea-battle-$n"
+queue="$root/outputs/rea-queue-$n"
+[[ -e "$session" ]] && { echo "$session already exists; pick a new N" >&2; exit 2; }
+mkdir -p "$queue"
+if [[ -z "${REA_NODE:-}" ]]; then
+    for candidate in "$HOME"/.vscode-server/bin/*/node; do
+        [[ -x "$candidate" ]] && REA_NODE=$candidate
+    done
+fi
+export REA_NODE=${REA_NODE:?set REA_NODE to a Node.js binary}
+# The analysis snapshot's profile records this seed file; without it the
+# snapshot is refused as a profile mismatch and analysis restarts from scratch.
+export REA_GHIDRA_SEED_FILE=${REA_GHIDRA_SEED_FILE:-/mnt/d/projects/pokemon-x-decomp-local/outputs/rea-battle-target/seeds.tsv}
+for i in 1 2; do "$root/tools/jdk-21.0.13+9/bin/java" -version >/dev/null 2>&1 || true; done
+target="$root/outputs/rea-battle-target/pokemon-x-dllbattle-dllbackground.elf"
+snapshot="$root/outputs/rea-battle/analysis-snapshot.json"
+printf '{"name":"open_binary","arguments":{"path":"%s","provider_id":"ghidra","snapshot_path":"%s"}}\n' \
+    "$target" "$snapshot" > "$queue/.0.tmp" && mv "$queue/.0.tmp" "$queue/0.json"
+echo "REA_QUEUE=$queue"
+echo "REA_SESSION=$session"
+exec python3 -I "$root/scripts/rea_daemon.py" "$session" "$queue"
