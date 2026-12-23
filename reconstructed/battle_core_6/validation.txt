@@ -1,0 +1,10 @@
+Battle client-side screen methods (battle_core_6), 2026-11-23
+
+Live REA over session outputs/rea-battle-11. Implemented: 28 small DllBattle functions
+(analyst names), mostly trace-marker screen methods. All 948 instruction bytes and 144
+literal bytes match live REA and the original DllBattle.cro; 18 relocations are checked.
+Tests: 757 cases; 54 mutations detected; ASan/UBSan pass. No overlap with any other
+milestone; no frontier function in this batch. LF in every file.
+
+Not covered: the other functions of the ranges; no running-game comparison; no matching
+original build is claimed.

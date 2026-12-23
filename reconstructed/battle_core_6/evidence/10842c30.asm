@@ -1,0 +1,9 @@
+10842c30  10402de9  stmdb sp!,{r4,lr}
+10842c34  002090e5  ldr r2, [r0,#0x0]
+10842c38  802092e5  ldr r2, [r2,#0x80]
+10842c3c  32ff2fe1  blx r2
+10842c40  670050e3  cmp r0, #0x67
+10842c44  68005013  cmpne r0, #0x68
+10842c48  0100a003  moveq r0, #0x1
+10842c4c  0000a013  movne r0, #0x0
+10842c50  1080bde8  ldmia sp!,{r4,pc}

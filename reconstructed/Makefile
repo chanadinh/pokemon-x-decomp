@@ -114,3 +114,5 @@ all test clean:
 	$(MAKE) -C battle_low_4 $@
 	$(MAKE) -C battle_core_4 $@
 	$(MAKE) -C battle_core_5 $@
+	$(MAKE) -C battle_low_5 $@
+	$(MAKE) -C battle_core_6 $@

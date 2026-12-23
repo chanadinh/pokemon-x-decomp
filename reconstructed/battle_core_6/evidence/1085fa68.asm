@@ -1,0 +1,9 @@
+1085fa68  041090e5  ldr r1, [r0,#0x4]
+1085fa6c  000051e3  cmp r1, #0x0
+1085fa70  0300000a  beq 0x1085fa84
+1085fa74  1b20d0e5  ldrb r2, [r0,#0x1b]
+1085fa78  400012e3  tst r2, #0x40
+1085fa7c  0100a011  cpyne r0, r1
+1085fa80  0000001a  bne 0x1085fa88
+1085fa84  000090e5  ldr r0, [r0,#0x0]
+1085fa88  1eff2fe1  bx lr

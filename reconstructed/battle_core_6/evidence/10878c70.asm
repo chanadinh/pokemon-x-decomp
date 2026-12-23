@@ -1,0 +1,9 @@
+10878c70  10402de9  stmdb sp!,{r4,lr}
+10878c74  0140a0e1  cpy r4, r1
+10878c78  010ca0e3  mov r0, #0x100
+10878c7c  001efeeb  bl 0x10800484
+10878c80  001094e5  ldr r1, [r4,#0x0]
+10878c84  010050e1  cmp r0, r1
+10878c88  0100a003  moveq r0, #0x1
+10878c8c  0000a013  movne r0, #0x0
+10878c90  1080bde8  ldmia sp!,{r4,pc}

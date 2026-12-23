@@ -293,3 +293,13 @@ the same way and were verified again before they were committed.
 The next batches (`battle_low_3`, `battle_low_4`, `battle_core_4`, `battle_core_5`) came through
 `outputs/rea-battle-10` and, after that daemon session ended, a new session in `outputs/rea-battle-11`,
 and were verified again before they were committed.
+
+`battle_low_5` and `battle_core_6` came through `outputs/rea-battle-11` and were verified again before they
+were committed.
+
+The shared-session tooling now lives in the repository, so it no longer depends on a temporary
+directory: `bash scripts/rea_session.sh N` (inside WSL) warms the JDK, queues `open_binary` and starts
+`scripts/rea_daemon.py` with session `outputs/rea-battle-N` and queue `outputs/rea-queue-N`, which
+`scripts/rea_query.py` reads through `$REA_SESSION` and `$REA_QUEUE`. Integration uses
+`scripts/check_milestones.sh`, `scripts/check_overlap.py`, `scripts/sweep_gate.sh` (which fails when any
+check inside `scripts/sweep.sh` fails), `scripts/clean_export_check.sh` and `scripts/progress.py`.

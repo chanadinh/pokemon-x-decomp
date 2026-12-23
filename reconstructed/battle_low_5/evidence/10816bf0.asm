@@ -1,0 +1,13 @@
+10816bf0  10402de9  stmdb sp!,{r4,lr}
+10816bf4  0040a0e1  cpy r4, r0
+10816bf8  0010a0e1  cpy r1, r0
+10816bfc  0020a0e3  mov r2, #0x0
+10816c00  880080e2  add r0, r0, #0x88
+10816c04  a45c01eb  bl 0x1086de9c
+10816c08  010b84e2  add r0, r4, #0x400
+10816c0c  0120a0e3  mov r2, #0x1
+10816c10  0410a0e1  cpy r1, r4
+10816c14  280080e2  add r0, r0, #0x28
+10816c18  9f5c01eb  bl 0x1086de9c
+10816c1c  0100a0e3  mov r0, #0x1
+10816c20  1080bde8  ldmia sp!,{r4,pc}

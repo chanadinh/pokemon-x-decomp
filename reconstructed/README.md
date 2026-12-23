@@ -1,6 +1,6 @@
 # Pokémon X host reconstruction milestones
 
-This source bundle contains one hundred and fourteen connected, independently reviewed pieces:
+This source bundle contains one hundred and sixteen connected, independently reviewed pieces:
 
 - `call_wild_battle/`: script argument handling and helper call sequence.
 - `wild_battle_setup/`: temporary-buffer initialization, 12-byte record
@@ -137,6 +137,8 @@ This source bundle contains one hundred and fourteen connected, independently re
 - `battle_low_4/`: more low-address functions.
 - `battle_core_4/`: more core helpers.
 - `battle_core_5/`: more core helpers.
+- `battle_low_5/`: command-table handlers.
+- `battle_core_6/`: battle screen object methods.
 
 Run all host tests with a C11 compiler and Make:
 
@@ -164,7 +166,9 @@ not recovered original source or builds that match the original machine code.
 
 The next targets are the archive object constructors and the configuration
 table. Details, assembly evidence, and limitations
-are in [the fifth core-helper milestone](battle_core_5/README.md),
+are in [the sixth core milestone](battle_core_6/README.md),
+[the fifth low-band milestone](battle_low_5/README.md),
+[the fifth core-helper milestone](battle_core_5/README.md),
 [the fourth core-helper milestone](battle_core_4/README.md),
 [the fourth low-band milestone](battle_low_4/README.md),
 [the third low-band milestone](battle_low_3/README.md),
