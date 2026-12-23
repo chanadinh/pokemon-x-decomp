@@ -1,0 +1,213 @@
+{
+  "module": {
+    "file": "DllBattle.cro",
+    "size": 1040384,
+    "sha256": "9c07a3342dfba4adfc3569271d65fe9fad88f1e271d5ba650179377e60d0a5a1",
+    "text_file_offset": 384,
+    "text_analysis_address": "0x10800180"
+  },
+  "carrier": {
+    "path": "/mnt/d/projects/pokemon-x-decomp-local/outputs/rea-battle-target/pokemon-x-dllbattle-dllbackground.elf",
+    "sha256": "0570444f9d872b6d876428f1312a411fed43100c28c0506bd99fbb0f8cf0b8e1",
+    "size": 6116100
+  },
+  "rea_server": {
+    "name": "rea",
+    "version": "6.8.0"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "analysis_profile": {
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.1.4"
+    },
+    "parameters": {
+      "target_kind": "executable",
+      "target_format": "elf",
+      "architecture": "arm",
+      "available_architectures": [
+        "arm"
+      ],
+      "import_mode": "ephemeral-source-immutable",
+      "annotation_policy": "atomic-function-entry-metadata-v1",
+      "load_image_observations": "source-mappings-entry-context-v2",
+      "function_body_evidence": "complete-inclusive-ranges-v1",
+      "function_references": "complete-body-and-entry-reference-manager-v2",
+      "call_relationship_coverage": "function-body-call-coverage-v5",
+      "function_dossier_coverage": "observed-facets-and-call-relationships-v1",
+      "string_inventory_evidence": "defined-data-coverage-v1",
+      "location_resolution": "explicit-address-exact-entry-symbol-first-v3",
+      "procedure_file_offset_resolution": "address-first-unique-target-source-mapping-v2",
+      "instruction_flow_evidence": "decoded-return-pcode-v1",
+      "instruction_references": "exact-address-incoming-without-synthetic-entry-v2",
+      "function_boundary_observations": "ghidra-function-boundary-limitations-v4",
+      "no_return_repair": "returning-imports-decoded-return-v2",
+      "process_launch": "inspected-jvm-launch-support-v1",
+      "jump_table_evidence": "typed-case-default-blocks-v1",
+      "decompiler_jump_loads": true,
+      "loader": "auto-from-header",
+      "language_id": "ARM:LE:32:v6",
+      "compiler_spec_id": "default",
+      "language_selection": "configured-v1",
+      "analyzer_preset": "ghidra-default",
+      "function_coordinate_context": {
+        "kind": "native-function-coordinate-context-v1",
+        "selected_image": null,
+        "mapping_sha256": "81a255ca3529ee53c8937c75ba7bda3ab33e4169af49b0e1c80be213e7bfe677"
+      },
+      "analysis_seeds": {
+        "format": "rea-ghidra-seeds-v1",
+        "path": "/mnt/d/projects/pokemon-x-decomp-local/outputs/rea-battle-target/seeds.tsv",
+        "configured_path": "/mnt/d/projects/pokemon-x-decomp-local/outputs/rea-battle-target/seeds.tsv",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "entries": {
+          "function": 0,
+          "code": 0,
+          "label": 0
+        }
+      }
+    },
+    "digest": "428871330358cf59933b4509c36a98eca911ef9d30b35b23828da91cf8034770"
+  },
+  "verified_functions": [
+    {
+      "address": "10806ae4",
+      "instruction_bytes": 144,
+      "instruction_bytes_sha256": "e768b60df6be65832674745e42a8128b9c751bc856fc39b2c2df8e076c4175d7"
+    },
+    {
+      "address": "10806b78",
+      "instruction_bytes": 144,
+      "instruction_bytes_sha256": "41ec6b994bedbd1f582406d3ebcce4273baa766cc2c1beb42aba96056984261c"
+    },
+    {
+      "address": "1080703c",
+      "instruction_bytes": 116,
+      "instruction_bytes_sha256": "1718fd641b325f8eb8a37e500bd2d4048721c119b1c3575860684d9c92563018"
+    },
+    {
+      "address": "108070b0",
+      "instruction_bytes": 132,
+      "instruction_bytes_sha256": "1ed8a64e9bd5db9435cc60ad56f367e16d3b26e1852b346c3c601a7d01effb84"
+    },
+    {
+      "address": "108083c0",
+      "instruction_bytes": 116,
+      "instruction_bytes_sha256": "38301658eda2a2761fdf9ea09557c6673a92566428c1c2ffcaab933e65e1662b"
+    },
+    {
+      "address": "10808434",
+      "instruction_bytes": 132,
+      "instruction_bytes_sha256": "cd02b38c580f99a3ac1bb0919d2a3e40cc173ea6b2b96b4ba0f0dffa9326ea2a"
+    },
+    {
+      "address": "108084b8",
+      "instruction_bytes": 108,
+      "instruction_bytes_sha256": "172dd8c368750e6217ba9f7ba1bf417e412399876e7a4bca41e539293e54c687"
+    },
+    {
+      "address": "10808634",
+      "instruction_bytes": 124,
+      "instruction_bytes_sha256": "7b440a0f788b63ebb93bb861cdcc8d082ae9b3b1140005f3727f06eb2ac43abf"
+    },
+    {
+      "address": "1080890c",
+      "instruction_bytes": 136,
+      "instruction_bytes_sha256": "04e453adfc182710a4e9460fe87c30076c88110ff45ceca858127f6263948242"
+    },
+    {
+      "address": "10808f84",
+      "instruction_bytes": 104,
+      "instruction_bytes_sha256": "eb5cf2642a6183c7587f738960bebb7c5cfd2575d911184663a7c3fc1f0c01a8"
+    },
+    {
+      "address": "1080979c",
+      "instruction_bytes": 120,
+      "instruction_bytes_sha256": "db79b42c1498a4242572b61c0ccd38d5ed8a3e698c997590da36979a6971a4b5"
+    },
+    {
+      "address": "108099d8",
+      "instruction_bytes": 116,
+      "instruction_bytes_sha256": "6a53d313e65ee3385ec46ec3aba9e412699c9b7bfa233475c5c03e0356a62585"
+    },
+    {
+      "address": "10809814",
+      "instruction_bytes": 116,
+      "instruction_bytes_sha256": "f8c3d2e06b59dbc2ce7c00aa20bfdb2cd79117cee37e182354ad5c88bbeec920"
+    },
+    {
+      "address": "10809a4c",
+      "instruction_bytes": 112,
+      "instruction_bytes_sha256": "43f31ae04cb8568ea2fcb32e5724aedf61f01056af70acdfd671d35a41f37d46"
+    },
+    {
+      "address": "10809abc",
+      "instruction_bytes": 112,
+      "instruction_bytes_sha256": "507a08e92b287687183707a39405e32b8cce2b8db91cd4c55a4f4deed0582383"
+    },
+    {
+      "address": "1080b088",
+      "instruction_bytes": 116,
+      "instruction_bytes_sha256": "105e89aa65975d5de683edaf2da551c9ee42d577573a77cfaf1f3478368169a0"
+    },
+    {
+      "address": "1080b1b4",
+      "instruction_bytes": 140,
+      "instruction_bytes_sha256": "92a247032408a08ca6645175212484be61184a47f1c7b9420dbf00a2b4248282"
+    },
+    {
+      "address": "1080c2ec",
+      "instruction_bytes": 104,
+      "instruction_bytes_sha256": "94fef2e9266c85ca0198fe3b4064f5dbd4043d49f8de16ba1e4bc1f329b9f7eb"
+    },
+    {
+      "address": "1080c49c",
+      "instruction_bytes": 128,
+      "instruction_bytes_sha256": "c58f7499fdd7a8270067328ec027a53bbeb7bc35deaaf316eef86ba5cd639553"
+    },
+    {
+      "address": "1080c51c",
+      "instruction_bytes": 124,
+      "instruction_bytes_sha256": "89bda683d54168f9314f9ea175b853c2d561103f27fbb43b080d0f0451d89fc7"
+    },
+    {
+      "address": "1080c598",
+      "instruction_bytes": 128,
+      "instruction_bytes_sha256": "11ef94cf146042a5acff011b4744657a5d285352c13b06d834d8c19fbe5fc42d"
+    },
+    {
+      "address": "1080cabc",
+      "instruction_bytes": 136,
+      "instruction_bytes_sha256": "5dffe38d6e86ee4954b7df92790af3f9648af86fced2ba905d4d6eea6031e99c"
+    },
+    {
+      "address": "1080cba8",
+      "instruction_bytes": 136,
+      "instruction_bytes_sha256": "304e1b2f5a3b1b317747e2ff55a518386c3fc3c99951c48e047ddd4b691fb919"
+    },
+    {
+      "address": "1081cb44",
+      "instruction_bytes": 192,
+      "instruction_bytes_sha256": "0309904d5e62b362912483246d48c87e9b7092abaac737f5e9f8264ed12c1a0b"
+    },
+    {
+      "address": "1083b030",
+      "instruction_bytes": 204,
+      "instruction_bytes_sha256": "8f73835e8055e4d9a63979616cf5aacc63bd2c8659e85225e73274c794a3e6f8"
+    }
+  ],
+  "bx_spelling": null,
+  "instruction_bytes": 3240,
+  "literal_bytes": 36,
+  "runtime_delta": "-0x1015b000",
+  "notes": [
+    "Live REA stdio MCP over the main+DllBattle carrier (analyses and byte reads in session outputs/rea-battle-14); every instruction word and literal equals the original DllBattle.cro bytes except the checked ABS32 relocations.",
+    "All 25 functions are Ghidra functions (REA analyses and byte reads in session rea-battle-14). REA spells the four-instruction abort call as one \"FAULT\" line; the evidence lists the four instructions. 1081cb44 uses VFP instructions the decoder refuses; its listing is the REA text, checked against the live bytes. Literals 10806b74, 10806c08 and 10807134 are ABS32 relocations to the code pointer 108072e4, 1080b240 one to the byte table 108d10f4, and 1083b0fc, 1083b104 and 1083b108 relocations to the state object 108fcb18 and the word tables 108d8be0 and 108d8bf8; 1083b100 and 1083b10c are the state ids 194a and fb3.",
+    "Static analysis plus host comparison; not a matching original build."
+  ]
+}

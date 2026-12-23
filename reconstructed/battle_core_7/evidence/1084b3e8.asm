@@ -1,0 +1,3 @@
+1084b3e8  04109fe5  ldr r1, [0x1084b3f4]
+1084b3ec  0420a0e3  mov r2, #0x4
+1084b3f0  9d9200ea  b 0x1086fe6c

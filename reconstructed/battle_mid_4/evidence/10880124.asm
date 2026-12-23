@@ -1,0 +1,7 @@
+10880124  10402de9  stmdb sp!,{r4,lr}
+10880128  b60cd0e1  ldrh r0, [r0,#0xc6]
+1088012c  0310a0e3  mov r1, #0x3
+10880130  d700feeb  bl 0x10800494
+10880134  000050e3  cmp r0, #0x0
+10880138  0100a013  movne r0, #0x1
+1088013c  1080bde8  ldmia sp!,{r4,pc}

@@ -309,3 +309,9 @@ check inside `scripts/sweep.sh` fails), `scripts/clean_export_check.sh` and `scr
 versions are unchanged, so the saved analysis snapshot still applies. Java starts in about 0.05 s there
 against 0.7 s warm (and up to tens of seconds cold) through `/mnt/d`, which is what made the provider's
 start-up probe time out.
+
+`battle_mid_4` came through `outputs/rea-battle-10` and `outputs/rea-battle-11` and was verified again before
+it was committed.
+
+`battle_low_6` and `battle_core_7` were built by Sonnet subagents against `outputs/rea-battle-14` and verified
+again before they were committed.

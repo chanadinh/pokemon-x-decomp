@@ -250,11 +250,11 @@ bytes of reconstructed functions that are checked against the original:
 | Code | Reconstructed | Total | Share |
 | --- | --- | --- | --- |
 | Main executable (`code.bin` text) | 219 functions, 26,024 bytes | 4,439,772 bytes | 0.59% |
-| Battle module (`DllBattle.cro` text) | 2,013 functions, 191,792 bytes | 840,188 bytes | 22.83% |
-| **All game code** (main + 133 CRO modules) | **2,232 functions, 217,816 bytes** | **8,782,284 bytes** | **2.48%** |
+| Battle module (`DllBattle.cro` text) | 2,077 functions, 197,984 bytes | 840,188 bytes | 23.56% |
+| **All game code** (main + 133 CRO modules) | **2,296 functions, 224,008 bytes** | **8,782,284 bytes** | **2.55%** |
 
-So roughly **2.48%** of the original program has been reconstructed so far
-(116 milestones). `python3 scripts/progress.py` recomputes these figures. Every handler of the six battle handler tables is now
+So roughly **2.55%** of the original program has been reconstructed so far
+(119 milestones). `python3 scripts/progress.py` recomputes these figures. Every handler of the six battle handler tables is now
 reconstructed: 963 handlers (288 ability, 247 item, 386 move, 20 side-effect, 17 position and 5 field),
 with the tables' functions and registrars. The function count jumped with
 [battle_tables_1](reconstructed/battle_tables_1/README.md) and [battle_tables_2](reconstructed/battle_tables_2/README.md):
@@ -269,7 +269,7 @@ the battle and Pokémon systems done so far are among the denser parts.
 
 ## Rebuilding the rules
 
-The visual tools sit alongside one hundred and sixteen connected C reconstruction milestones.
+The visual tools sit alongside one hundred and nineteen connected C reconstruction milestones.
 An integration fixture connects wild-battle request preparation to Pokémon
 construction, payload storage, state refresh and stat calculations.
 
@@ -391,6 +391,9 @@ construction, payload storage, state refresh and stat calculations.
 | [Battle core helpers 5](reconstructed/battle_core_5/README.md) | 22 more helpers in the same ranges |
 | [Battle low-address command handlers 5](reconstructed/battle_low_5/README.md) | 22 small handlers of a command table in `10807814`-`10839ba4` |
 | [Battle client-side screen methods 6](reconstructed/battle_core_6/README.md) | 28 methods of the battle screen objects |
+| [Battle mid-band condition cases 4](reconstructed/battle_mid_4/README.md) | The 15 condition cases of the switch jump table at `108a0fbc` |
+| [Battle low-address command handlers 6](reconstructed/battle_low_6/README.md) | 23 more command-table handlers and 2 frontier helpers |
+| [Battle frontier helpers 7](reconstructed/battle_core_7/README.md) | 24 small helpers that earlier milestones call |
 
 The archive object constructors, platform file calls and OS services
 still use synthetic resources or callbacks where their

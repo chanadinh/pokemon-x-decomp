@@ -1,0 +1,9 @@
+10881568  10402de9  stmdb sp!,{r4,lr}
+1088156c  001091e5  ldr r1, [r1,#0x0]
+10881570  0040a0e1  cpy r4, r0
+10881574  bb71ffeb  bl 0x1085dc68
+10881578  0010a0e1  cpy r1, r0
+1088157c  080094e5  ldr r0, [r4,#0x8]
+10881580  93bcffeb  bl 0x108707d4
+10881584  b401d0e1  ldrh r0, [r0,#0x14]
+10881588  1080bde8  ldmia sp!,{r4,pc}

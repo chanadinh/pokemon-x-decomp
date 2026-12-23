@@ -1,0 +1,28 @@
+Battle low-address command handlers, sixth batch (10802000-10840000), 2026-12-23
+
+Live REA 6.8.0 / MCP 2025-06-18 / Ghidra 12.1.4 / ARM:LE:32:v6 over the main
+plus relocated DllBattle/DllBackGround carrier (analyses and byte reads in
+session outputs/rea-battle-14). Implemented: 25 Ghidra-listed small functions: 23
+handlers of the command table of battle_low_5 (battler commands, bit setters,
+stepped commands on the object at ctx+0xc8) and two frontier helpers (1081cb44
+and 1083b030). All
+3,240 instruction bytes and 36 literal bytes match live REA bytes and the original
+DllBattle.cro; the seven relocated literals (a code pointer three times, a byte
+table, the state object and two word tables) are checked (50 evidence records
+retained). REA spells the four-instruction abort call as one FAULT line; the
+evidence lists the four instructions and the verifier checks them by bytes and
+decoder. 1081cb44 holds VFP instructions the decoder refuses; its listing is
+REA's text, checked against the live bytes.
+
+New suite: 2,500 cases. 112 mutations are each detected by a failing
+test (three survivors fixed by widening the tests, one equivalent mutant
+replaced). ASan/UBSan pass. The other reconstruction suites were not run here.
+
+Survey: each function is a plain procedure of REA's list_procedures inside the
+band and none is listed by another milestone; the two frontier functions are
+each a recorded callee of another milestone. At the time of this batch 139 of
+the band's 569 procedures were covered.
+
+The 5,001 hashes of the existing milestones remain unchanged. Native
+implementation files are unchanged. No running-game comparison was made; no
+matching original build is claimed.
