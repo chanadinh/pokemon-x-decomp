@@ -7,7 +7,7 @@ systems. The native asset viewer and host tests do not yet provide a playable ga
 
 ## Current position
 
-One hundred and nineteen source milestones connect wild-battle request preparation to Pokémon
+One hundred and twenty-two source milestones connect wild-battle request preparation to Pokémon
 construction, payload storage, state initialization/refresh, and HP/stat
 calculation, constructor move insertion, maximum PP, learnset access/selection,
 name construction/storage, move-resource field dispatch/loading/caching,
@@ -112,11 +112,13 @@ ability handler batches ([items](../reconstructed/battle_items_1/README.md), [mo
 [core helpers](../reconstructed/battle_core_4/README.md) ([again](../reconstructed/battle_core_5/README.md)), then
 [command handlers](../reconstructed/battle_low_5/README.md) and [screen methods](../reconstructed/battle_core_6/README.md), and
 [switch condition cases](../reconstructed/battle_mid_4/README.md), then
-[more command handlers](../reconstructed/battle_low_6/README.md) and [frontier helpers](../reconstructed/battle_core_7/README.md).
+[more command handlers](../reconstructed/battle_low_6/README.md) and [frontier helpers](../reconstructed/battle_core_7/README.md), then
+[command handlers](../reconstructed/battle_low_7/README.md), [script-command handlers](../reconstructed/battle_mid_5/README.md) and
+[more helpers](../reconstructed/battle_core_8/README.md).
 
 | Requirement | Current state |
 | --- | --- |
-| Reviewed game logic | One hundred and nineteen connected host-source milestones, including HP/stat updates, level resolution, constructor moves, maximum PP, learnsets, names, move/message services, personal-data selection/fields, growth resources, archive I/O, archive indexes, resource initialization, message construction, the battle damage calculation, type effectiveness, the type matchup, the event system, handler registration, ability, final-damage, type-change, immunity, stat-stage, status-prevention and switch-in handlers, the action services, processor and kind routines |
+| Reviewed game logic | One hundred and twenty-two connected host-source milestones, including HP/stat updates, level resolution, constructor moves, maximum PP, learnsets, names, move/message services, personal-data selection/fields, growth resources, archive I/O, archive indexes, resource initialization, message construction, the battle damage calculation, type effectiveness, the type matchup, the event system, handler registration, ability, final-damage, type-change, immunity, stat-stage, status-prevention and switch-in handlers, the action services, processor and kind routines |
 | Original executable and modules | Present locally; baseline hashes checked |
 | Extracted game assets | Present locally; inventory recorded below |
 | Native application and runtime | Native SDL2 viewers; `--zone` runs a real-time field scene at 400 × 240 with frame pacing, scripted input and frame capture, drawing in row bands on several cores; game runtime integration pending |

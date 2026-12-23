@@ -1,0 +1,25 @@
+Battle move handlers milestone (battle_mid_5), 2026-11-07
+
+Live REA 6.8.0 / MCP 2025-06-18 / Ghidra 12.1.4 / ARM:LE:32:v6 over the main
+plus relocated DllBattle/DllBackGround carrier (analyses and byte reads in
+session outputs/rea-battle-14). Implemented: 20 script-command handlers (the callers of the argument
+readers 10800504, 10801acc and 10801ab4), two callees of battle_mid_4, the case 4c and a list walk of the band
+10880000-108a6000
+(1 listed by the battle_power decoder, which is also checked
+against every supported listed instruction). All
+2,460 instruction bytes, 28 literal bytes and 0 table bytes match
+live REA bytes and the original DllBattle.cro; four literals (108802a4, 10887a78, 108a09e4, 108a09e8) are ABS32
+relocations whose original words match and whose values equal symbol plus
+addend; the three float constants are plain words.
+
+New suite: 4,840 cases on the real event stack.
+295 mutations are each detected (4 equivalent mutations replaced).
+ASan/UBSan pass.
+
+Original data: the 20 functions are checked against the other milestones;
+none of the 20 functions is covered by another milestone.
+
+The 5,176 hashes of the 119 committed milestones remain unchanged. Native
+implementation files are unchanged. The services listed in README.md remain
+external. No running-game comparison was made; no matching original build is
+claimed.

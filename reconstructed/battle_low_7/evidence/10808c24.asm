@@ -1,0 +1,61 @@
+10808c24  70402de9  stmdb sp!,{r4,r5,r6,lr}
+10808c28  0240a0e1  cpy r4, r2
+10808c2c  001092e5  ldr r1, [r2,#0x0]
+10808c30  086090e5  ldr r6, [r0,#0x8]
+10808c34  ff5001e2  and r5, r1, #0xff
+10808c38  180055e3  cmp r5, #0x18
+10808c3c  0300003a  bcc 0x10808c50
+10808c40  0020a0e3  mov r2, #0x0
+10808c44  0210a0e1  cpy r1, r2
+10808c48  0200a0e1  cpy r0, r2
+10808c4c  d0ddffeb  bl 0x10800394
+10808c50  055186e0  add r5, r6, r5, lsl #0x2
+10808c54  840095e5  ldr r0, [r5,#0x84]
+10808c58  000050e3  cmp r0, #0x0
+10808c5c  0300001a  bne 0x10808c70
+10808c60  0020a0e3  mov r2, #0x0
+10808c64  0210a0e1  cpy r1, r2
+10808c68  0200a0e1  cpy r0, r2
+10808c6c  c8ddffeb  bl 0x10800394
+10808c70  040094e5  ldr r0, [r4,#0x4]
+10808c74  845095e5  ldr r5, [r5,#0x84]
+10808c78  0110a0e3  mov r1, #0x1
+10808c7c  ff2000e2  and r2, r0, #0xff
+10808c80  0500a0e1  cpy r0, r5
+10808c84  1ca201eb  bl 0x108714fc
+10808c88  080094e5  ldr r0, [r4,#0x8]
+10808c8c  0210a0e3  mov r1, #0x2
+10808c90  ff2000e2  and r2, r0, #0xff
+10808c94  0500a0e1  cpy r0, r5
+10808c98  17a201eb  bl 0x108714fc
+10808c9c  0c0094e5  ldr r0, [r4,#0xc]
+10808ca0  0310a0e3  mov r1, #0x3
+10808ca4  ff2000e2  and r2, r0, #0xff
+10808ca8  0500a0e1  cpy r0, r5
+10808cac  12a201eb  bl 0x108714fc
+10808cb0  100094e5  ldr r0, [r4,#0x10]
+10808cb4  0410a0e3  mov r1, #0x4
+10808cb8  ff2000e2  and r2, r0, #0xff
+10808cbc  0500a0e1  cpy r0, r5
+10808cc0  0da201eb  bl 0x108714fc
+10808cc4  140094e5  ldr r0, [r4,#0x14]
+10808cc8  0510a0e3  mov r1, #0x5
+10808ccc  ff2000e2  and r2, r0, #0xff
+10808cd0  0500a0e1  cpy r0, r5
+10808cd4  08a201eb  bl 0x108714fc
+10808cd8  180094e5  ldr r0, [r4,#0x18]
+10808cdc  0610a0e3  mov r1, #0x6
+10808ce0  ff2000e2  and r2, r0, #0xff
+10808ce4  0500a0e1  cpy r0, r5
+10808ce8  03a201eb  bl 0x108714fc
+10808cec  1c0094e5  ldr r0, [r4,#0x1c]
+10808cf0  0710a0e3  mov r1, #0x7
+10808cf4  ff2000e2  and r2, r0, #0xff
+10808cf8  0500a0e1  cpy r0, r5
+10808cfc  fea101eb  bl 0x108714fc
+10808d00  200094e5  ldr r0, [r4,#0x20]
+10808d04  ff0000e2  and r0, r0, #0xff
+10808d08  030050e3  cmp r0, #0x3
+10808d0c  5501c595  strbls r0, [r5,#0x155]
+10808d10  0100a0e3  mov r0, #0x1
+10808d14  7080bde8  ldmia sp!,{r4,r5,r6,pc}

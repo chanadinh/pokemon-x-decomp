@@ -1,0 +1,35 @@
+1080e824  70402de9  stmdb sp!,{r4,r5,r6,lr}
+1080e828  0250a0e1  cpy r5, r2
+1080e82c  001092e5  ldr r1, [r2,#0x0]
+1080e830  086090e5  ldr r6, [r0,#0x8]
+1080e834  ff4001e2  and r4, r1, #0xff
+1080e838  180054e3  cmp r4, #0x18
+1080e83c  0300003a  bcc 0x1080e850
+1080e840  0020a0e3  mov r2, #0x0
+1080e844  0210a0e1  cpy r1, r2
+1080e848  0200a0e1  cpy r0, r2
+1080e84c  d0c6ffeb  bl 0x10800394
+1080e850  044186e0  add r4, r6, r4, lsl #0x2
+1080e854  840094e5  ldr r0, [r4,#0x84]
+1080e858  000050e3  cmp r0, #0x0
+1080e85c  0300001a  bne 0x1080e870
+1080e860  0020a0e3  mov r2, #0x0
+1080e864  0210a0e1  cpy r1, r2
+1080e868  0200a0e1  cpy r0, r2
+1080e86c  c8c6ffeb  bl 0x10800394
+1080e870  041095e5  ldr r1, [r5,#0x4]
+1080e874  840094e5  ldr r0, [r4,#0x84]
+1080e878  1f2001e2  and r2, r1, #0x1f
+1080e87c  8138a0e1  mov r3, r1, lsl #0x11
+1080e880  01cba0e1  mov r12, r1, lsl #0x16
+1080e884  0011d0e5  ldrb r1, [r0,#0x100]
+1080e888  a34da0e1  mov r4, r3, lsr #0x1b
+1080e88c  0131d0e5  ldrb r3, [r0,#0x101]
+1080e890  accda0e1  mov r12, r12, lsr #0x1b
+1080e894  0021c0e5  strb r2, [r0,#0x100]
+1080e898  01c1c0e5  strb r12, [r0,#0x101]
+1080e89c  010052e1  cmp r2, r1
+1080e8a0  0241c0e5  strb r4, [r0,#0x102]
+1080e8a4  0121d005  ldrbeq r2, [r0,#0x101]
+1080e8a8  0100a0e3  mov r0, #0x1
+1080e8ac  7080bde8  ldmia sp!,{r4,r5,r6,pc}

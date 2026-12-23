@@ -1,0 +1,21 @@
+108a5378  70402de9  stmdb sp!,{r4,r5,r6,lr}
+108a537c  0040a0e1  cpy r4, r0
+108a5380  0100a0e3  mov r0, #0x1
+108a5384  0da0feeb  bl 0x1084d3c0
+108a5388  0050b0e1  movs r5, r0
+108a538c  0b00000a  beq 0x108a53c0
+108a5390  00f020e3  nop
+108a5394  b803d0e1  ldrh r0, [r0,#0x38]
+108a5398  040050e1  cmp r0, r4
+108a539c  00f020e3  nop
+108a53a0  0100001a  bne 0x108a53ac
+108a53a4  0000a0e3  mov r0, #0x0
+108a53a8  050000ea  b 0x108a53c4
+108a53ac  0500a0e1  cpy r0, r5
+108a53b0  ee9ffeeb  bl 0x1084d370
+108a53b4  0050b0e1  movs r5, r0
+108a53b8  00f020e3  nop
+108a53bc  f3ffff1a  bne 0x108a5390
+108a53c0  0100a0e3  mov r0, #0x1
+108a53c4  010020e2  eor r0, r0, #0x1
+108a53c8  7080bde8  ldmia sp!,{r4,r5,r6,pc}

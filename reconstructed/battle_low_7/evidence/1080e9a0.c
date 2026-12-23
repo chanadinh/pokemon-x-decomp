@@ -1,0 +1,28 @@
+/* Unreviewed Ghidra pseudocode from live REA MCP; types require assembly review. */
+
+undefined4 FUN_1080e9a0(int param_1,undefined4 param_2,uint *param_3)
+
+{
+  uint uVar1;
+  uint uVar2;
+  int iVar3;
+  
+  uVar1 = *param_3;
+  iVar3 = *(int *)(param_1 + 8);
+  if (0x17 < (uVar1 & 0xff)) {
+    FUN_10800394(0,0);
+  }
+  iVar3 = iVar3 + (uVar1 & 0xff) * 4;
+  if (*(int *)(iVar3 + 0x84) == 0) {
+    FUN_10800394(0,0);
+  }
+  iVar3 = *(int *)(iVar3 + 0x84);
+  uVar1 = param_3[1];
+  uVar2 = param_3[2];
+  if (4 < (uVar1 & 0xff)) {
+    FUN_10800394(0,0);
+  }
+  *(char *)(iVar3 + (uVar1 & 0xff) + 0x16d) = (char)uVar2;
+  return 1;
+}
+

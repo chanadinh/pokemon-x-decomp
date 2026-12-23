@@ -315,3 +315,6 @@ it was committed.
 
 `battle_low_6` and `battle_core_7` were built by Sonnet subagents against `outputs/rea-battle-14` and verified
 again before they were committed.
+
+`battle_low_7`, `battle_mid_5` and `battle_core_8` were built by Sonnet subagents against
+`outputs/rea-battle-14` and verified again before they were committed.
