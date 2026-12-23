@@ -26,7 +26,16 @@ export REA_NODE=${REA_NODE:?set REA_NODE to a Node.js binary}
 # The analysis snapshot's profile records this seed file; without it the
 # snapshot is refused as a profile mismatch and analysis restarts from scratch.
 export REA_GHIDRA_SEED_FILE=${REA_GHIDRA_SEED_FILE:-/mnt/d/projects/pokemon-x-decomp-local/outputs/rea-battle-target/seeds.tsv}
-for i in 1 2; do "$root/tools/jdk-21.0.13+9/bin/java" -version >/dev/null 2>&1 || true; done
+# Prefer the copies on WSL's own filesystem (scripts/install_native_tools.sh): same
+# versions, much faster to read than /mnt/d. run_rea_mcp.sh honours these variables.
+native=${REA_TOOLS:-"$HOME/rea-tools"}
+if [[ -f "$native/jdk-21.0.13+9/.copied" && -f "$native/ghidra_12.1.4_PUBLIC/.copied" ]]; then
+    export JAVA_HOME=${JAVA_HOME:-"$native/jdk-21.0.13+9"}
+    export GHIDRA_INSTALL_DIR=${GHIDRA_INSTALL_DIR:-"$native/ghidra_12.1.4_PUBLIC"}
+    echo "using native tools in $native"
+fi
+java_bin=${JAVA_HOME:-"$root/tools/jdk-21.0.13+9"}/bin/java
+for i in 1 2; do "$java_bin" -version >/dev/null 2>&1 || true; done
 target="$root/outputs/rea-battle-target/pokemon-x-dllbattle-dllbackground.elf"
 snapshot="$root/outputs/rea-battle/analysis-snapshot.json"
 printf '{"name":"open_binary","arguments":{"path":"%s","provider_id":"ghidra","snapshot_path":"%s"}}\n' \

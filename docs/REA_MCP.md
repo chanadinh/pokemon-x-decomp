@@ -303,3 +303,9 @@ directory: `bash scripts/rea_session.sh N` (inside WSL) warms the JDK, queues `o
 `scripts/rea_query.py` reads through `$REA_SESSION` and `$REA_QUEUE`. Integration uses
 `scripts/check_milestones.sh`, `scripts/check_overlap.py`, `scripts/sweep_gate.sh` (which fails when any
 check inside `scripts/sweep.sh` fails), `scripts/clean_export_check.sh` and `scripts/progress.py`.
+
+`bash scripts/install_native_tools.sh` (inside WSL) copies the pinned Ghidra 12.1.4 and JDK 21.0.13+9 to
+`~/rea-tools` and verifies each file against `tools/`. `scripts/rea_session.sh` then uses those copies; the
+versions are unchanged, so the saved analysis snapshot still applies. Java starts in about 0.05 s there
+against 0.7 s warm (and up to tens of seconds cold) through `/mnt/d`, which is what made the provider's
+start-up probe time out.
