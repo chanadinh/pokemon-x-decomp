@@ -1,0 +1,12 @@
+108707d0  0000a0e1  cpy r0, r0
+108c9018  10402de9  stmdb sp!,{r4,lr}
+108c901c  0040a0e1  cpy r4, r0
+108c9020  000090e5  ldr r0, [r0,#0x0]
+108c9024  102190e5  ldr r2, [r0,#0x110]
+108c9028  0400a0e1  cpy r0, r4
+108c902c  32ff2fe1  blx r2
+108c9030  142094e5  ldr r2, [r4,#0x14]
+108c9034  0010a0e1  cpy r1, r0
+108c9038  1040bde8  ldmia sp!,{r4,lr}
+108c903c  0200a0e1  cpy r0, r2
+108c9040  e29dfeea  b 0x108707d0

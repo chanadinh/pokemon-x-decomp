@@ -1,0 +1,66 @@
+10885208  f0402de9  stmdb sp!,{r4,r5,r6,r7,lr}
+1088520c  2cd04de2  sub sp, sp, #0x2c
+10885210  0060a0e1  cpy r6, r0
+10885214  0c5092e5  ldr r5, [r2,#0xc]
+10885218  0000a0e3  mov r0, #0x0
+1088521c  0140a0e1  cpy r4, r1
+10885220  04008de5  str r0, [sp,#0x4]
+10885224  08008de5  str r0, [sp,#0x8]
+10885228  0c008de5  str r0, [sp,#0xc]
+1088522c  10008de5  str r0, [sp,#0x10]
+10885230  14008de5  str r0, [sp,#0x14]
+10885234  0120a0e3  mov r2, #0x1
+10885238  18108de2  add r1, sp, #0x18
+1088523c  0600a0e1  cpy r0, r6
+10885240  afecfdeb  bl 0x10800504
+10885244  0120a0e3  mov r2, #0x1
+10885248  18708de2  add r7, sp, #0x18
+1088524c  1c108de2  add r1, sp, #0x1c
+10885250  0600a0e1  cpy r0, r6
+10885254  aaecfdeb  bl 0x10800504
+10885258  0120a0e3  mov r2, #0x1
+1088525c  081087e2  add r1, r7, #0x8
+10885260  0600a0e1  cpy r0, r6
+10885264  a6ecfdeb  bl 0x10800504
+10885268  0130a0e3  mov r3, #0x1
+1088526c  1020a0e3  mov r2, #0x10
+10885270  04108de2  add r1, sp, #0x4
+10885274  0600a0e1  cpy r0, r6
+10885278  1df2fdeb  bl 0x10801af4
+1088527c  050184e0  add r0, r4, r5, lsl #0x2
+10885280  144490e5  ldr r4, [r0,#0x414]
+10885284  000054e3  cmp r4, #0x0
+10885288  1e00000a  beq 0x10885308
+1088528c  000094e5  ldr r0, [r4,#0x0]
+10885290  041094e5  ldr r1, [r4,#0x4]
+10885294  04508de2  add r5, sp, #0x4
+10885298  800090e5  ldr r0, [r0,#0x80]
+1088529c  88ecfdeb  bl 0x108004c4
+108852a0  0510a0e1  cpy r1, r5
+108852a4  88ecfdeb  bl 0x108004cc
+108852a8  082094e5  ldr r2, [r4,#0x8]
+108852ac  0010a0e1  cpy r1, r0
+108852b0  0200a0e1  cpy r0, r2
+108852b4  86ecfdeb  bl 0x108004d4
+108852b8  0050a0e1  cpy r5, r0
+108852bc  88ecfdeb  bl 0x108004e4
+108852c0  1c209de5  ldr r2, [sp,#0x1c]
+108852c4  18309de5  ldr r3, [sp,#0x18]
+108852c8  140090e5  ldr r0, [r0,#0x14]
+108852cc  20109de5  ldr r1, [sp,#0x20]
+108852d0  ff3003e2  and r3, r3, #0xff
+108852d4  ff00c0e3  bic r0, r0, #0xff
+108852d8  0224a0e1  mov r2, r2, lsl #0x8
+108852dc  030080e1  orr r0, r0, r3
+108852e0  ff2c02e2  and r2, r2, #0xff00
+108852e4  ff0cc0e3  bic r0, r0, #0xff00
+108852e8  0118a0e1  mov r1, r1, lsl #0x10
+108852ec  020080e1  orr r0, r0, r2
+108852f0  ff1801e2  and r1, r1, #0xff0000
+108852f4  ff08c0e3  bic r0, r0, #0xff0000
+108852f8  014080e1  orr r4, r0, r1
+108852fc  0500a0e1  cpy r0, r5
+10885300  77ecfdeb  bl 0x108004e4
+10885304  144080e5  str r4, [r0,#0x14]
+10885308  2cd08de2  add sp, sp, #0x2c
+1088530c  f080bde8  ldmia sp!,{r4,r5,r6,r7,pc}

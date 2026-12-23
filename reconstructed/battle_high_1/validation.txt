@@ -1,0 +1,11 @@
+Battle high-address functions (battle_high_1), 2026-12-23
+
+Live REA over session outputs/rea-battle-14. Implemented: 35 DllBattle functions at
+108a6000 and up (analyst names), one of them called by an earlier milestone when it was
+chosen. All 2368 instruction bytes and 20 literal bytes match live REA and the original
+DllBattle.cro; 4 relocations are checked.
+Tests: 20128 cases; 507 mutations detected; ASan/UBSan pass. No overlap with any other
+milestone. LF in every file.
+
+Not covered: the other functions at 108a6000 and up (jump-table functions among them); no
+running-game comparison; no matching original build is claimed.

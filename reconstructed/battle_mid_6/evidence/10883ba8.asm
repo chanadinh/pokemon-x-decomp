@@ -1,0 +1,59 @@
+10883ba8  f0472de9  stmdb sp!,{r4,r5,r6,r7,r8,r9,r10,lr}
+10883bac  0050a0e1  cpy r5, r0
+10883bb0  18d04de2  sub sp, sp, #0x18
+10883bb4  0190a0e1  cpy r9, r1
+10883bb8  0410b2e5  ldr r1, [r2,#0x4]!
+10883bbc  042082e2  add r2, r2, #0x4
+10883bc0  110092e8  ldmia r2,{r0,r4}
+10883bc4  0120a0e3  mov r2, #0x1
+10883bc8  018040e0  sub r8, r0, r1
+10883bcc  04108de2  add r1, sp, #0x4
+10883bd0  0500a0e1  cpy r0, r5
+10883bd4  b6f7fdeb  bl 0x10801ab4
+10883bd8  0120a0e3  mov r2, #0x1
+10883bdc  10108de2  add r1, sp, #0x10
+10883be0  0500a0e1  cpy r0, r5
+10883be4  46f2fdeb  bl 0x10800504
+10883be8  047189e0  add r7, r9, r4, lsl #0x2
+10883bec  0040a0e3  mov r4, #0x0
+10883bf0  246397e5  ldr r6, [r7,#0x324]
+10883bf4  000056e3  cmp r6, #0x0
+10883bf8  02ac89c2  addgt r10, r9, #0x200
+10883bfc  1d0000da  ble 0x10883c78
+10883c00  4c0397e5  ldr r0, [r7,#0x34c]
+10883c04  045190e7  ldr r5, [r0,r4,lsl #0x2]
+10883c08  10009de5  ldr r0, [sp,#0x10]
+10883c0c  000050e3  cmp r0, #0x0
+10883c10  5d00da15  ldrbne r0, [r10,#0x5d]
+10883c14  00005013  cmpne r0, #0x0
+10883c18  0400000a  beq 0x10883c30
+10883c1c  000095e5  ldr r0, [r5,#0x0]
+10883c20  0110a0e3  mov r1, #0x1
+10883c24  882090e5  ldr r2, [r0,#0x88]
+10883c28  0500a0e1  cpy r0, r5
+10883c2c  32ff2fe1  blx r2
+10883c30  000055e3  cmp r5, #0x0
+10883c34  0c00000a  beq 0x10883c6c
+10883c38  000095e5  ldr r0, [r5,#0x0]
+10883c3c  000058e3  cmp r8, #0x0
+10883c40  0e00000a  beq 0x10883c80
+10883c44  081090e5  ldr r1, [r0,#0x8]
+10883c48  0500a0e1  cpy r0, r5
+10883c4c  31ff2fe1  blx r1
+10883c50  00808de5  str r8, [sp,#0x0]
+10883c54  94c199e5  ldr r12, [r9,#0x194]
+10883c58  0020a0e1  cpy r2, r0
+10883c5c  04308de2  add r3, sp, #0x4
+10883c60  0510a0e1  cpy r1, r5
+10883c64  0c00a0e1  cpy r0, r12
+10883c68  bc4fffeb  bl 0x10857b60
+10883c6c  014084e2  add r4, r4, #0x1
+10883c70  060054e1  cmp r4, r6
+10883c74  e1ffffba  blt 0x10883c00
+10883c78  18d08de2  add sp, sp, #0x18
+10883c7c  f087bde8  ldmia sp!,{r4,r5,r6,r7,r8,r9,r10,pc}
+10883c80  0c2090e5  ldr r2, [r0,#0xc]
+10883c84  04108de2  add r1, sp, #0x4
+10883c88  0500a0e1  cpy r0, r5
+10883c8c  32ff2fe1  blx r2
+10883c90  f5ffffea  b 0x10883c6c

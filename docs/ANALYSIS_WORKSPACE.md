@@ -271,6 +271,8 @@ and [24 more frontier helpers](../reconstructed/battle_core_7/README.md).
 The hundred-and-twentieth to hundred-and-twenty-second milestones add [more command-table handlers](../reconstructed/battle_low_7/README.md),
 [script-command handlers](../reconstructed/battle_mid_5/README.md) and [18 more frontier helpers](../reconstructed/battle_core_8/README.md).
 
+The hundred-and-twenty-third to hundred-and-twenty-fourth milestones add [battle high-address functions, batch 1 (108a6000 and up)](../reconstructed/battle_high_1/README.md) and [battle mid-band script-command handlers, batch 6](../reconstructed/battle_mid_6/README.md).
+
 The sixth source milestone implements Pokémon data population, 26 field setters,
 the payload checksum, manager encoding/decoding, and block selection. See
 [pokemon_data](../reconstructed/pokemon_data/README.md) for the storage layout,
